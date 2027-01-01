@@ -35,9 +35,10 @@ fi
 # depends on: libpng(zlib)
 rm $DIR/workspace/lib/*.la
 cd $PACKAGES
-git clone https://github.com/zapping-vbi/zvbi.git --branch main
+git clone https://github.com/zapping-vbi/zvbi.git
 
 cd zvbi
+git reset --hard 95bf4fc144da8d9e702e449d708a43b558a39b98
 ./autogen.sh
 ./configure "${myconf[@]}"
 make -j $MJOBS
